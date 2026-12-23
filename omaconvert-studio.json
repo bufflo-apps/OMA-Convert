@@ -1,0 +1,43 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Format converter (Format Factory-style core only): add files (picker, drag & drop, Open-With argv) -> preview list (input -> output, target format, size, status) -> preview+confirm -> convert. Nothing converts automatically. Image PNG/JPG/WebP/BMP, audio MP3/WAV/OGG/FLAC/M4A, video MP4/WebM/MKV with size (Original/1080/720/480/360, downscale only) and quality (High/Medium/Small). ffmpeg engine, included in --install-deps; missing ffmpeg shows install command and disables Convert. Output same folder (default) or chosen folder; never overwrites - existing name gets ' (2)' numbering shown in preview, ffmpeg -n as second guard. Progress window: overall + per-file percent (indeterminate when duration unknown), finished/total, Cancel; partial output removed on cancel/failure. Done/failed summary notice with reasons, never silent. Pastel caramel convert-arrows icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu, version in footer.",
+      "features": [
+        "Add files by picker, drag & drop, or Open With; preview list input -> output before anything runs",
+        "Image PNG/JPG/WebP/BMP, audio MP3/WAV/OGG/FLAC/M4A, video MP4/WebM/MKV",
+        "Video size Original/1080p/720p/480p/360p (downscale only) and quality High/Medium/Small",
+        "Never overwrites: same name numbered 'name (2).ext' in the preview, ffmpeg -n guard",
+        "Progress window with overall + per-file percent, count, Cancel; partial output cleaned up",
+        "Done/failed summary notice with failure reasons; unsupported files skipped with reason shown",
+        "ffmpeg missing: install command shown, Convert disabled; --install-deps includes ffmpeg",
+        "Pastel caramel icon/theme, 10 themes, English default / Korean saved, version in footer"
+      ],
+      "github": "",
+      "id": "omaconvert",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v2",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-Convert. Bufflo 2nd-priority order (2026-12-23), Xubuntu 24.04 KDE X11 first, Arch next. Trim/merge/watermark/batch-rename/download excluded in v1. Animated GIF = first frame, subtitles not carried. Core tests (9) + node pure-function tests + real ffmpeg conversions (image/audio/video incl. scale filter) checked in the build environment; Tauri full build / PC run not yet confirmed (no cargo tauri build there).",
+      "name": "OMA-Convert",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: image/audio/video core conversion via ffmpeg, preview + confirm, no-overwrite numbering, progress window with per-file/overall percent and cancel, done/failed summary, pastel caramel icon, 10 themes, EN/KO.",
+          "status": "최신",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Convert (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omaconvert"
+    }
+  ]
+}

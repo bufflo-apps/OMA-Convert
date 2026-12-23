@@ -1,0 +1,19 @@
+[package]
+name = "omaconvert"
+version = "0.2.0"
+description = "OMA-Convert - image/audio/video format converter, Format Factory-style core (OneMoreApp)"
+authors = ["Bufflo"]
+edition = "2021"
+
+[lib]
+name = "omaconvert_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+omaconvert-core = { path = "../crates/omaconvert-core" }

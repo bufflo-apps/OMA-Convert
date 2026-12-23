@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-Convert</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="menubar">
+    <div class="menu" data-menu="file"><button class="menu-btn" data-i18n="menuFile">File</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="edit"><button class="menu-btn" data-i18n="menuEdit">Edit</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="tools"><button class="menu-btn" data-i18n="menuTools">Tools</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="help"><button class="menu-btn" data-i18n="menuHelp">Help</button><div class="menu-pop hidden"></div></div>
+    <div class="spacer"></div>
+    <label class="bar-label"><span data-i18n="theme">Theme</span>
+      <select id="theme-sel" title="Theme"></select></label>
+    <button id="lang-btn" class="bar-btn" title="Language / 언어">한국어</button>
+  </nav>
+
+  <div id="ffmpeg-bar" class="hidden"></div>
+
+  <section id="toolbar">
+    <button id="add-btn" class="primary" data-i18n="addFiles">＋ Add files</button>
+    <button id="clear-btn" data-i18n="clearList">Clear list</button>
+    <span class="muted" data-i18n="dropHint">or drop image / audio / video files onto this window</span>
+    <div class="spacer"></div>
+    <span id="count-label" class="muted"></span>
+  </section>
+
+  <section id="options">
+    <label class="opt"><span data-i18n="optImage">🖼 Image →</span>
+      <select id="opt-image">
+        <option value="png">PNG</option><option value="jpg">JPG</option>
+        <option value="webp">WebP</option><option value="bmp">BMP</option>
+      </select></label>
+    <label class="opt"><span data-i18n="optAudio">🎵 Audio →</span>
+      <select id="opt-audio">
+        <option value="mp3">MP3</option><option value="wav">WAV</option>
+        <option value="ogg">OGG</option><option value="flac">FLAC</option>
+        <option value="m4a">M4A</option>
+      </select></label>
+    <label class="opt"><span data-i18n="optVideo">🎬 Video →</span>
+      <select id="opt-video">
+        <option value="mp4">MP4</option><option value="webm">WebM</option>
+        <option value="mkv">MKV</option>
+      </select></label>
+    <label class="opt"><span data-i18n="optHeight">Video size</span>
+      <select id="opt-height">
+        <option value="0" data-i18n="heightOrig">Original</option>
+        <option value="1080">1080p</option><option value="720">720p</option>
+        <option value="480">480p</option><option value="360">360p</option>
+      </select></label>
+    <label class="opt"><span data-i18n="optQuality">Quality</span>
+      <select id="opt-quality">
+        <option value="high" data-i18n="qHigh">High</option>
+        <option value="medium" data-i18n="qMedium">Medium</option>
+        <option value="small" data-i18n="qSmall">Small file</option>
+      </select></label>
+  </section>
+
+  <section id="outbar">
+    <label class="bar-label"><input type="checkbox" id="same-folder" checked>
+      <span data-i18n="sameFolder">Save in the same folder as each source</span></label>
+    <input id="out-dir" data-i18n-ph="outDirPh" placeholder="Output folder" autocomplete="off" disabled>
+    <button id="pick-out-btn" data-i18n="pickFolder" disabled>Choose folder…</button>
+    <button id="open-out-btn" data-i18n="openFolder">Open output folder</button>
+  </section>
+
+  <main id="list-wrap">
+    <div class="list-head">
+      <span></span><span data-i18n="colInput">Input</span><span></span>
+      <span data-i18n="colOutput">Output (preview)</span>
+      <span data-i18n="colSize">Size</span><span data-i18n="colStatus">Status</span><span></span>
+    </div>
+    <div id="file-list"></div>
+    <div id="empty-note" class="empty-note" data-i18n="emptyNote">No files yet. Add files or drop them here — nothing converts until you press Convert.</div>
+  </main>
+
+  <section id="progress-wrap" class="hidden">
+    <div id="progress-main">
+      <div id="progress-title"></div>
+      <div id="progress-top">
+        <div id="progress-bar"><div id="progress-fill"></div></div>
+        <div id="progress-percent">0%</div>
+      </div>
+      <div id="progress-file-bar-wrap">
+        <div id="progress-file-bar"><div id="progress-file-fill"></div></div>
+        <div id="progress-file-text"></div>
+      </div>
+      <div id="progress-stats"></div>
+    </div>
+    <button id="cancel-btn" class="danger" data-i18n="cancel">Cancel</button>
+    <button id="progress-close" class="hidden" data-i18n="closeBtn">Close</button>
+  </section>
+
+  <section id="actionbar">
+    <span id="status-line" class="muted"></span>
+    <div class="spacer"></div>
+    <button id="convert-btn" class="primary big" data-i18n="convert">Convert</button>
+  </section>
+
+  <div id="version">omaconvert-v2 · v0.2.0</div>
+</div>
+
+<div id="modal" class="hidden">
+  <div id="modal-box">
+    <div id="modal-title"></div>
+    <div id="modal-body"></div>
+    <div id="modal-btns"></div>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
