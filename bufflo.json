@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v2",
  "display_version": "0.2.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Format converter (Format Factory-style core only): add files (picker, drag & drop, Open-With argv) -> preview list (input -> output, target format, size, status) -> preview+confirm -> convert. Nothing converts automatically. Image PNG/JPG/WebP/BMP, audio MP3/WAV/OGG/FLAC/M4A, video MP4/WebM/MKV with size (Original/1080/720/480/360, downscale only) and quality (High/Medium/Small). ffmpeg engine, included in --install-deps; missing ffmpeg shows install command and disables Convert. Output same folder (default) or chosen folder; never overwrites - existing name gets ' (2)' numbering shown in preview, ffmpeg -n as second guard. Progress window: overall + per-file percent (indeterminate when duration unknown), finished/total, Cancel; partial output removed on cancel/failure. Done/failed summary notice with reasons, never silent. Pastel caramel convert-arrows icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu, version in footer.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-Convert",
