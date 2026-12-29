@@ -1,0 +1,49 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Format converter (Format Factory-style core only): add files (picker, drag & drop, Open-With argv) -> preview list (input -> output, target format, size, status) -> preview+confirm -> convert. Nothing converts automatically. Image PNG/JPG/WebP/BMP, audio MP3/WAV/OGG/FLAC/M4A, video MP4/WebM/MKV with size (Original/1080/720/480/360, downscale only) and quality (High/Medium/Small). ffmpeg engine, included in --install-deps; missing ffmpeg shows install command and disables Convert. Output same folder (default) or chosen folder; never overwrites - existing name gets ' (2)' numbering shown in preview, ffmpeg -n as second guard. Progress window: overall + per-file percent (indeterminate when duration unknown), finished/total, Cancel; partial output removed on cancel/failure. Done/failed summary notice with reasons, never silent. Pastel caramel convert-arrows icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu, version in footer.",
+      "features": [
+        "Add files/folder (recursive) by picker, drag & drop, or Open With; preview list input -> output, folder structure kept",
+        "Image PNG/JPG/WebP/BMP/AVIF/TIFF/GIF/ICO, audio MP3/WAV/OGG/FLAC/M4A/Opus/AAC, video MP4/WebM/MKV/MOV/AVI/GIF + audio extraction",
+        "Parallel conversion 1/2/4/8/16, per-file graph/speed/elapsed/remaining, per-file cancel, overall progress",
+        "Stream copy (remux) when codecs fit; GPU VAAPI/NVENC/QSV detected by real test encode, CPU fallback on GPU failure",
+        "Trim, merge into one, per-file settings, presets, target size MB, retry failed only",
+        "Never overwrites: same name numbered 'name (2).ext' in the preview, ffmpeg -n guard",
+        "Done/failed summary notice with failure reasons; unsupported files skipped with reason shown",
+        "ffmpeg missing: install command shown, Convert disabled; --install-deps includes ffmpeg",
+        "Pastel caramel icon/theme, 10 themes, English default / Korean saved, version in footer"
+      ],
+      "github": "",
+      "id": "omaconvert",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v3",
+      "links": [],
+      "memo": "v3 (2026-12-27): parallel conversion, stream copy, GPU detection, AVIF/TIFF/GIF/ICO/Opus/AAC/MOV/AVI + audio extraction, trim, merge, per-file settings, presets, target size, folder add + structure, retry failed. Core tests 16 incl. real ffmpeg conversions and parallel-pool max-active assertions; Tauri layer type-checked against a stub (no gdk in build VM); user PC build/run + real GPU check pending.",
+      "name": "OMA-Convert",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: image/audio/video core conversion via ffmpeg, preview + confirm, no-overwrite numbering, progress window with per-file/overall percent and cancel, done/failed summary, pastel caramel icon, 10 themes, EN/KO.",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Convert (OMA- distribution naming). No functional change."
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-27",
+          "note": "Parallel 1/2/4/8/16 with per-file graph/speed/time, stream copy, GPU detection + CPU fallback, AVIF/TIFF/GIF/ICO/Opus/AAC/MOV/AVI + audio extraction, trim, merge, per-file settings, presets, target size, folder add/structure, retry failed.",
+          "status": "최신"
+        }
+      ],
+      "zip_prefix": "omaconvert"
+    }
+  ]
+}
